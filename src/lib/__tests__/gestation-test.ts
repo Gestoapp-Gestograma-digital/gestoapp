@@ -188,6 +188,13 @@ describe('keyDates', () => {
     ]);
   });
 
+  test('la concepción se aclara como aproximada', () => {
+    const dates = keyDates({ day: 1000, source: 'fum', sourceDay: 1000 });
+    expect(dates.find((item) => item.label === 'Concepción')?.sub).toBe(
+      'Aproximada: ovulación el día 14',
+    );
+  });
+
   test('desde la ecografía aclara de qué eco sale la FUM', () => {
     const [fum] = keyDates({ day: 1000, source: 'eco', sourceDay: 1063 });
     expect(fum.label).toBe('FUM por ecografía');

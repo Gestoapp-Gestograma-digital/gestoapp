@@ -1,6 +1,6 @@
 # Política de Privacidad de GestoApp
 
-**Última actualización:** 23 de noviembre de 2026
+**Última actualización:** 2 de diciembre de 2026
 
 ## 1. Resumen
 
@@ -48,6 +48,8 @@ El Titular **no recopila, no recibe y no almacena** ningún dato personal del Us
 - no incluye herramientas de analítica, publicidad, perfilado ni seguimiento;
 - no accede a la ubicación, la cámara, el micrófono, los contactos ni las fotos del dispositivo;
 - no comparte, vende ni cede datos a terceros.
+
+La pantalla Configuración › Fuentes de los cálculos tiene enlaces a las guías clínicas en las que se basan los cálculos. Si el Usuario toca uno, el enlace se abre en el navegador del dispositivo y el sitio de destino (por ejemplo, el de ACOG o el de la Organización Mundial de la Salud) puede recibir los datos técnicos propios de cualquier visita web, según su propia política de privacidad. La Aplicación no le envía al sitio ningún dato del Usuario ni de sus pacientes.
 
 Como el Titular no tiene acceso a la información guardada en el dispositivo, no actúa como responsable de una base de datos con los datos de las pacientes en los términos de la Ley 25.326 ni de otras normas equivalentes.
 

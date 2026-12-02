@@ -25,7 +25,7 @@ const BACKUP_ACTIONS = [
   },
 ] as const;
 
-/** Configuración: bloqueo, copia de seguridad y la sección Legal para volver a leer los documentos. */
+/** Configuración: bloqueo, copia de seguridad, fuentes de los cálculos y la sección Legal. */
 export default function SettingsScreen() {
   const gutter = useContentGutter(16);
   const { legal } = useProfile();
@@ -97,6 +97,25 @@ export default function SettingsScreen() {
             Guardala en iCloud Drive, Google Drive o donde prefieras. Si borrás la app, la importás
             para recuperar tus pacientes.
           </Text>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel} accessibilityRole="header">
+            Información clínica
+          </Text>
+          <View style={styles.list}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Fuentes de los cálculos. Guías en las que se basan la edad gestacional, la fecha probable de parto y las discordancias"
+              onPress={() => router.push('/fuentes')}
+              style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
+              <View style={styles.rowText}>
+                <Text style={styles.rowName}>Fuentes de los cálculos</Text>
+                <Text style={styles.rowUpdated}>Guías de ACOG y de la OMS, con enlaces</Text>
+              </View>
+              <Text style={styles.chevron}>›</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.section}>

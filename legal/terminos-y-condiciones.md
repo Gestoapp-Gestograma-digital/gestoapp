@@ -1,6 +1,6 @@
 # Términos y Condiciones de Uso de GestoApp
 
-**Última actualización:** 23 de noviembre de 2026
+**Última actualización:** 2 de diciembre de 2026
 
 ## 1. Partes y aceptación
 
@@ -29,7 +29,7 @@
 - señalar posibles discordancias entre la datación por FUM y la ecográfica;
 - registrar en el propio dispositivo fichas de pacientes con datos de control y notas.
 
-3.2. Los cálculos se basan en criterios de uso habitual en obstetricia: entre otros, la regla de Naegele para la datación por FUM y los umbrales de discordancia entre FUM y ecografía recomendados por el American College of Obstetricians and Gynecologists (ACOG). Estos criterios pueden revisarse, actualizarse o reemplazarse en futuras versiones de la Aplicación, y pueden no coincidir con los protocolos de cada institución.
+3.2. Los cálculos se basan en criterios de uso habitual en obstetricia: entre otros, la regla de Naegele para la datación por FUM y los umbrales de discordancia entre FUM y ecografía recomendados por el American College of Obstetricians and Gynecologists (ACOG) en su Committee Opinion n.º 700. Las fuentes de cada cálculo, con enlaces a los documentos originales, pueden consultarse en Configuración › Fuentes de los cálculos. Estos criterios pueden revisarse, actualizarse o reemplazarse en futuras versiones de la Aplicación, y pueden no coincidir con los protocolos de cada institución.
 
 3.3. **La Aplicación no es un dispositivo médico** ni un producto médico registrado ante la Administración Nacional de Medicamentos, Alimentos y Tecnología Médica (ANMAT) ni ante autoridades sanitarias de otros países. No diagnostica, no indica tratamientos y no reemplaza el examen clínico, los estudios complementarios ni el criterio profesional.
 

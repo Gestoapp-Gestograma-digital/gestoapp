@@ -95,6 +95,7 @@ function RootStack() {
         <Stack.Screen name="paciente/editar/[id]" />
         <Stack.Screen name="perfil" />
         <Stack.Screen name="configuracion" />
+        <Stack.Screen name="fuentes" />
         <Stack.Screen name="copia/exportar" />
         <Stack.Screen name="copia/importar" />
       </Stack.Protected>

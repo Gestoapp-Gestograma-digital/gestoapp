@@ -115,7 +115,10 @@ export function gestationFromFum(fum: string | null, today: number): Gestation |
   return fumDay === null ? null : gestationFromReference(fumDay, today);
 }
 
-/** Umbral ACOG de discordancia según la edad gestacional de la ecografía. */
+/**
+ * Umbral ACOG de discordancia según la edad gestacional de la ecografía (Committee Opinion 700).
+ * Si cambia, actualizar también la descripción en src/lib/sources.ts.
+ */
 function acogThreshold(ecoGaDays: number): number {
   if (ecoGaDays <= 62) return 5; // hasta 8 s 6 d
   if (ecoGaDays <= 111) return 7; // 9 s 0 d – 15 s 6 d
@@ -157,7 +160,8 @@ export function keyDates(reference: DatingReference): KeyDate[] {
         : 'Fecha de última menstruación',
       day: reference.day,
     },
-    { label: 'Concepción', sub: null, day: reference.day + 14 },
+    // ACOG 700: la regla de los 280 días supone ovulación el día 14 del ciclo.
+    { label: 'Concepción', sub: 'Aproximada: ovulación el día 14', day: reference.day + 14 },
     { label: '2° trimestre', sub: null, day: reference.day + 98 },
     { label: '3° trimestre', sub: null, day: reference.day + 196 },
     { label: 'FPP', sub: 'Fecha probable de parto', day: reference.day + PREGNANCY_DAYS },
