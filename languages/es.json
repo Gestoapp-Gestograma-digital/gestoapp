@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "GestoApp",
+    "NSFaceIDUsageDescription": "GestoApp usa Face ID para proteger los datos de tus pacientes."
+  }
+}
