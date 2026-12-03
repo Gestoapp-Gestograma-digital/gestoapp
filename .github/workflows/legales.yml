@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'legal/**'
+      - 'assets/tienda/**'
       - 'scripts/generar-legales.mjs'
       - '.github/workflows/legales.yml'
   workflow_dispatch:

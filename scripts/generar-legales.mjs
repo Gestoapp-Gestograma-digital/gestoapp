@@ -10,7 +10,7 @@ import { parseMarkdown } from '../src/lib/markdown.ts';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SALIDA = join(RAIZ, 'dist');
-const FUENTES = join(RAIZ, 'node_modules/@expo-google-fonts/atkinson-hyperlegible-next');
+const FUENTES = join(RAIZ, 'node_modules/@expo-google-fonts/geist');
 
 const DOCUMENTOS = [
   { ruta: 'terminos', archivo: 'terminos-y-condiciones.md', corto: 'Términos' },
@@ -83,8 +83,8 @@ ${cuerpo(doc.blocks)}
 `;
 }
 
-const ESTILOS = `@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fuentes/regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fuentes/bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+const ESTILOS = `@font-face { font-family: "Geist"; src: url("fuentes/regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fuentes/bold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
 :root {
   --ink: oklch(0.21 0.012 250);
@@ -101,7 +101,7 @@ body {
   margin: 0;
   background: var(--fondo);
   color: var(--texto);
-  font: 400 1rem/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font: 400 1rem/1.55 "Geist", system-ui, sans-serif;
 }
 
 header {
@@ -115,7 +115,7 @@ header {
   padding: 20px 16px 0;
 }
 
-.marca { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+.marca { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; }
 .marca img { border-radius: 9px; }
 
 nav { display: flex; gap: 4px; }
@@ -138,26 +138,96 @@ strong { color: var(--ink); }
 dl { margin: 0 0 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); }
 dl div { padding: 10px 12px; }
 dl div + div { border-top: 1px solid var(--borde); }
-dt { color: var(--ink); font-weight: 700; }
+dt { color: var(--ink); font-weight: 600; }
 dd { margin: 0; }
+
+.inicio main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: 48px;
+  max-width: 880px;
+  padding-top: 64px;
+}
+.presentacion h1 { margin: 16px 0 4px; font-size: 2.5rem; }
+.presentacion .icono { border-radius: 22px; box-shadow: 0 1px 3px oklch(0.21 0.012 250 / 0.15); }
+.bajada { color: var(--ink); font-size: 1.2rem; }
+.boton {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--superficie);
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover { background: oklch(0.30 0.012 250); }
+.boton:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.captura { width: 100%; height: auto; }
+.inicio footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  color: var(--tenue);
+  font-size: 0.875rem;
+}
+.inicio footer nav { margin-top: 8px; }
+.inicio footer nav a { padding-left: 0; padding-right: 16px; }
+
+@media (max-width: 640px) {
+  .inicio main { grid-template-columns: 1fr; padding-top: 32px; gap: 32px; }
+  .captura { max-width: 300px; margin: 0 auto; }
+}
 `;
+
+/* Página de inicio: es el enlace para compartir la app. Trae su propia vista previa
+   (assets/tienda/compartir.png), porque la de la App Store la arma Apple con el ícono. */
+const SITIO = 'https://gestoapp-gestograma-digital.github.io/gestoapp/';
+const APP_STORE = 'https://apps.apple.com/app/id6838320215';
+const DESCRIPCION =
+  'Gestograma digital para profesionales de obstetricia: edad gestacional, FPP y fechas clave por FUM o ecografía. Sin cuenta y sin conexión.';
 
 const INICIO = `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GestoApp · Textos legales</title>
+<title>GestoApp · Gestograma digital</title>
+<meta name="description" content="${escapar(DESCRIPCION)}">
+<link rel="canonical" href="${SITIO}">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="apple-itunes-app" content="app-id=6838320215">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITIO}">
+<meta property="og:site_name" content="GestoApp">
+<meta property="og:title" content="GestoApp · Gestograma digital">
+<meta property="og:description" content="${escapar(DESCRIPCION)}">
+<meta property="og:image" content="${SITIO}compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ícono de GestoApp con el texto «GestoApp, gestograma digital»">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITIO}compartir.png">
 <link rel="stylesheet" href="estilos.css">
 </head>
-<body>
+<body class="inicio">
 <main>
+<section class="presentacion">
+<img class="icono" src="icono.png" alt="" width="96" height="96">
 <h1>GestoApp</h1>
-<ul>
-${DOCUMENTOS.map(({ ruta, corto }) => `<li><a href="${ruta}/">${corto}</a></li>`).join('\n')}
-</ul>
+<p class="bajada">Gestograma digital para profesionales de obstetricia</p>
+<p>Edad gestacional, fecha probable de parto y fechas clave del control prenatal, por FUM o por ecografía. Sin cuenta, sin conexión y con los datos cifrados en tu iPhone.</p>
+<a class="boton" href="${APP_STORE}">Descargar en la App Store</a>
+</section>
+<img class="captura" src="telefono.png" alt="GestoApp en un iPhone: cálculo rápido de la edad gestacional por FUM y ecografía" width="803" height="1594">
 </main>
+<footer>
+<p>Herramienta de apoyo: no diagnostica ni reemplaza el criterio profesional.</p>
+<nav aria-label="Documentos">${DOCUMENTOS.map(({ ruta, corto }) => `<a href="${ruta}/">${corto}</a>`).join('')}</nav>
+</footer>
 </body>
 </html>
 `;
@@ -176,7 +246,9 @@ await writeFile(join(SALIDA, 'index.html'), INICIO);
 await writeFile(join(SALIDA, 'estilos.css'), ESTILOS);
 await copyFile(join(RAIZ, 'assets/images/favicon.png'), join(SALIDA, 'favicon.png'));
 await copyFile(join(RAIZ, 'assets/images/icon.png'), join(SALIDA, 'icono.png'));
-await copyFile(join(FUENTES, '400Regular/AtkinsonHyperlegibleNext_400Regular.ttf'), join(SALIDA, 'fuentes/regular.ttf'));
-await copyFile(join(FUENTES, '700Bold/AtkinsonHyperlegibleNext_700Bold.ttf'), join(SALIDA, 'fuentes/bold.ttf'));
+await copyFile(join(RAIZ, 'assets/tienda/compartir.png'), join(SALIDA, 'compartir.png'));
+await copyFile(join(RAIZ, 'assets/tienda/telefono.png'), join(SALIDA, 'telefono.png'));
+await copyFile(join(FUENTES, '400Regular/Geist_400Regular.ttf'), join(SALIDA, 'fuentes/regular.ttf'));
+await copyFile(join(FUENTES, '600SemiBold/Geist_600SemiBold.ttf'), join(SALIDA, 'fuentes/bold.ttf'));
 
 console.log(`Páginas legales generadas en ${SALIDA}`);

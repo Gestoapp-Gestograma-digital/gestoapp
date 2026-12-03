@@ -48,7 +48,12 @@ En iOS la app es solo para iPhone (`ios.supportsTablet: false`, decidido para no
 ## Términos y Condiciones y Política de Privacidad
 
 - **Siempre** que se agregue, cambie o quite una funcionalidad, antes de darla por terminada revisar si hay que actualizar `legal/terminos-y-condiciones.md` y `legal/politica-de-privacidad.md`: datos nuevos, proveedores o SDKs, permisos, almacenamiento, funciones que se describen en los textos. Los textos describen lo que el código hace hoy, no lo planeado. Si hay que cambiarlos, se hace en el mismo cambio; si no, se avisa que se revisó.
-- Las páginas públicas salen de esos mismos archivos: `scripts/generar-legales.mjs` las genera y `.github/workflows/legales.yml` las publica en GitHub Pages cada vez que `legal/` cambia en `main`.
+- Las páginas públicas salen de esos mismos archivos: `scripts/generar-legales.mjs` las genera y `.github/workflows/legales.yml` las publica en GitHub Pages cada vez que `legal/` o `assets/tienda/` cambian en `main`.
+- La página de inicio de ese sitio (https://gestoapp-gestograma-digital.github.io/gestoapp/) es el enlace para compartir la app: tiene su propia vista previa (`assets/tienda/compartir.png`) y lleva a la App Store. La vista previa del enlace de la App Store la arma Apple con el ícono y no se puede cambiar.
+
+## Imágenes de la tienda
+
+`assets/tienda/` guarda las capturas con marco de teléfono para la App Store (`capturas/`, 6,9": 1320 × 2868), la vista previa para compartir (`compartir.png`, 1200 × 630) y el teléfono de la página pública (`telefono.png`). Se armaron una sola vez a partir de las capturas sin marco; si cambia la app, hay que rehacerlas. Las capturas de una versión ya publicada no se pueden cambiar: se suben con la versión siguiente.
 
 ## Pendientes para producción
 
