@@ -1,0 +1,30 @@
+{
+  "originales": "originales",
+  "capturas": [
+    {
+      "archivo": "1-calculo-rapido.png",
+      "captura": "1-calculo-rapido.png",
+      "titulo": "Edad gestacional\ny FPP en segundos",
+      "subtitulo": "Por FUM o por ecografía, con aviso de discordancia."
+    },
+    {
+      "archivo": "2-ficha-paciente.png",
+      "captura": "2-ficha-paciente.png",
+      "titulo": "Cada paciente,\ncon su EG al día",
+      "subtitulo": "Fechas clave del control prenatal en una ficha."
+    },
+    {
+      "archivo": "4-pacientes.png",
+      "captura": "4-pacientes.png",
+      "titulo": "Todas tus pacientes\nen un solo lugar",
+      "subtitulo": "Buscalas por nombre, ordenadas por última consulta."
+    },
+    {
+      "archivo": "5-nueva-paciente.png",
+      "captura": "5-nueva-paciente.png",
+      "titulo": "Cargá una paciente\nen un minuto",
+      "subtitulo": "Sin cuenta ni conexión. Todo queda cifrado en tu iPhone.",
+      "play": { "subtitulo": "Sin cuenta ni conexión. Todo queda cifrado en tu teléfono." }
+    }
+  ]
+}

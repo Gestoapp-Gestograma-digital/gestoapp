@@ -53,7 +53,7 @@ En iOS la app es solo para iPhone (`ios.supportsTablet: false`, decidido para no
 
 ## Imágenes de la tienda
 
-`assets/tienda/` guarda las capturas con marco de teléfono para la App Store (`capturas/`, 6,9": 1320 × 2868), la vista previa para compartir (`compartir.png`, 1200 × 630) y el teléfono de la página pública (`telefono.png`). Se armaron una sola vez a partir de las capturas sin marco; si cambia la app, hay que rehacerlas. Las capturas de una versión ya publicada no se pueden cambiar: se suben con la versión siguiente.
+`assets/tienda/` guarda las capturas con marco de teléfono para la App Store (`capturas/`, 6,9": 1320 × 2868) y Google Play (`capturas/play/`, 1080 × 1920), la vista previa para compartir (`compartir.png`, 1200 × 630) y el teléfono de la página pública (`telefono.png`). Las capturas se generan con el skill `capturas-tienda` (`.claude/skills/capturas-tienda/SKILL.md`): `node scripts/capturas-tienda.mjs` toma las capturas sin marco de `assets/tienda/originales/` y los títulos de `assets/tienda/capturas.json`, y arma las de las dos tiendas con el mismo diseño. Si cambia la app, hay que rehacerlas. Las capturas de una versión ya publicada no se pueden cambiar: se suben con la versión siguiente. `compartir.png` y `telefono.png` se armaron a mano una sola vez.
 
 ## Pendientes para producción
 
