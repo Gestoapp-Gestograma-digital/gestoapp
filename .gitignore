@@ -46,3 +46,6 @@ example
 .env
 .env.*
 !.env.example
+
+# capturas sin marco para generar las de la tienda (scripts/capturas-tienda.mjs)
+assets/tienda/originales/
